@@ -1,0 +1,91 @@
+PRACTICAS – SERVIDORES (HTTP, SMTP, IMPRESIÓN)
+
+============================ PRACTICA 1 – Servidor HTTP Apache2============================
+
+
+1)  Instalar Apache2 sudo apt update sudo apt install apache2 -y
+    Actualiza repositorios e instala el servidor web Apache2.
+
+2)  Crear Website “Hola Mundo” sudo mkdir -p /var/www/html/hola sudo
+    nano /var/www/html/hola/index.html Crea el directorio y el archivo
+    HTML del primer sitio.
+
+Contenido:
+Hola Mundo
+3)  Crear VirtualHost Puerto 80 sudo nano
+    /etc/apache2/sites-available/hola.conf
+
+Contenido: <VirtualHost *:80> ServerName localhost DocumentRoot
+/var/www/html/hola
+
+Activar sitio: sudo a2ensite hola.conf sudo a2dissite 000-default.conf
+sudo systemctl reload apache2 Habilita el VirtualHost y desactiva el
+sitio por defecto.
+
+4)  Crear Website con Nombre y Matrícula sudo mkdir -p
+    /var/www/html/estudiante sudo nano
+    /var/www/html/estudiante/index.html
+
+Contenido:
+Ruffi Yomaris García Ortega
+Matricula: 2025 2246
+Materia: (Nombre de la materia)
+5)  Habilitar Puerto 8080 sudo nano /etc/apache2/ports.conf Agregar al
+    final: Listen 8080 Permite que Apache escuche en el puerto 8080.
+
+6)  Crear VirtualHost Puerto 8080 sudo nano
+    /etc/apache2/sites-available/estudiante.conf
+
+Contenido: <VirtualHost *:8080> ServerName localhost DocumentRoot
+/var/www/html/estudiante
+
+Activar: sudo a2ensite estudiante.conf sudo systemctl reload apache2
+
+============================ PRACTICA 2 – Servidor SMTP Postfix============================
+
+
+1)  Instalar Postfix sudo apt install postfix mailutils -y Instala el
+    servidor SMTP y herramienta para enviar correos. Seleccionar:
+
+-   Internet Site
+-   System mail name: localhost
+
+2)  Iniciar y habilitar servicio sudo systemctl start postfix sudo
+    systemctl enable postfix Inicia el servidor y lo habilita al
+    arrancar.
+
+3)  Verificar estado sudo systemctl status postfix Confirma que el
+    servicio esté activo.
+
+4)  Enviar correo al maestro echo -e “Ruffi Yomaris García Ortega
+    Matricula: 2025 2246” | mail -s “MambruSeFueALaGuerra”
+    os3conadrian@gmail.com Envía el correo con asunto requerido y cuerpo
+    con nombre y matrícula.
+
+5)  Verificar cola de envío mailq Muestra si hay correos pendientes.
+
+============================ PRACTICA 3 – Servidor de Impresión CUPS============================
+
+1)  Instalar CUPS sudo apt install cups -y Instala el servidor de
+    impresión.
+
+2)  Iniciar y habilitar CUPS sudo systemctl start cups sudo systemctl
+    enable cups Inicia el servicio y lo habilita al encender.
+
+3)  Permitir acceso remoto sudo nano /etc/cups/cupsd.conf Modificar:
+    Listen 0.0.0.0:631 Cambiar “Require local” por: Require all granted
+
+Reiniciar: sudo systemctl restart cups Aplica los cambios.
+
+4)  Instalar impresora virtual PDF sudo apt install
+    printer-driver-cups-pdf -y Instala impresora virtual que genera PDF.
+
+5)  Acceder a la interfaz web http://IP_DEL_SERVIDOR:631 Permite
+    administrar impresoras.
+
+6)  Instalar impresora en PC cliente
+    http://IP_DEL_SERVIDOR:631/printers/NOMBRE_IMPRESORA Conecta la
+    impresora desde la red.
+
+7)  Prueba de impresión Imprimir documento Word. El archivo se genera
+    en: /home/usuario/PDF/
